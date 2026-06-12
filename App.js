@@ -3,39 +3,62 @@ import { useState } from 'react';
 import { StyleSheet, Text, View, TouchableOpacity } from 'react-native';
 
 export default function App() {
-
-  const [ contador, setContador ] = useState(0);
+  const [contador, setContador] = useState(0);
 
   const incrementar = () => {
     setContador(contador + 1);
   };
+
   const decrementar = () => {
     setContador(contador - 1);
   };
+
   const resetar = () => {
     setContador(0);
   };
-    return (
+
+  return (
     <View style={styles.container}>
+      <View style={[styles.bolinha, { top: 50, left: 30 }]} />
+      <View style={[styles.bolinha, { top: 120, right: 40 }]} />
+      <View style={[styles.bolinha, { top: 250, left: 70 }]} />
+      <View style={[styles.bolinha, { top: 350, right: 80 }]} />
+      <View style={[styles.bolinha, { bottom: 250, left: 50 }]} />
+      <View style={[styles.bolinha, { bottom: 150, right: 30 }]} />
+      <View style={[styles.bolinha, { bottom: 80, left: 100 }]} />
+      <View style={[styles.bolinha, { bottom: 40, right: 120 }]} />
+      
+
       <View style={styles.cardContador}>
         <Text style={styles.titulo}>Contador</Text>
+
         <Text style={styles.numero}>{contador}</Text>
-        
+
         <View style={styles.botoesContainer}>
-          <TouchableOpacity style={[styles.botao, styles.botaoDecrementar]} onPress={decrementar}>
+          <TouchableOpacity
+            style={[styles.botao, styles.botaoDecrementar]}
+            onPress={decrementar}
+          >
             <Text style={styles.textoBotao}>-</Text>
           </TouchableOpacity>
-          
-          <TouchableOpacity style={[styles.botao, styles.botaoResetar]} onPress={resetar}>
+
+          <TouchableOpacity
+            style={[styles.botao, styles.botaoResetar]}
+            onPress={resetar}
+          >
             <Text style={styles.textoBotao}>Resetar</Text>
           </TouchableOpacity>
-          
-          <TouchableOpacity style={[styles.botao, styles.botaoIncrementar]} onPress={incrementar}>
+
+          <TouchableOpacity
+            style={[styles.botao, styles.botaoIncrementar]}
+            onPress={incrementar}
+          >
             <Text style={styles.textoBotao}>+</Text>
           </TouchableOpacity>
         </View>
       </View>
-      <StatusBar style="auto" />
+
+      <StatusBar style="light" />
     </View>
   );
 }
@@ -43,73 +66,87 @@ export default function App() {
 const styles = StyleSheet.create({
   container: {
     flex: 1,
-    backgroundColor: '#020204', 
+    backgroundColor: '#f792c5',
     alignItems: 'center',
     justifyContent: 'center',
     paddingHorizontal: 15,
   },
+
+  bolinha: {
+    position: 'absolute',
+    width: 25,
+    height: 25,
+    borderRadius: 12.5,
+    backgroundColor: '#fff',
+    opacity: 0.9,
+  },
+
   cardContador: {
-    backgroundColor: 'rgba(174, 0, 255, 0.14)',
+    backgroundColor: 'rgba(255, 255, 255, 0.25)',
     borderRadius: 35,
     padding: 30,
     alignItems: 'center',
     width: '100%',
     maxWidth: 380,
-    borderWidth: 1.5,
-    borderColor: 'rgba(168, 85, 247, 0.3)', 
-    shadowColor: '#a955f771', 
-    shadowOpacity: 0.6,
-    shadowRadius: 60,
-    elevation: 20,
+    borderWidth: 3,
+    borderColor: '#fff',
+    shadowColor: '#f792c5',
+    shadowOpacity: 0.4,
+    shadowRadius: 20,
+    elevation: 10,
   },
+
   titulo: {
-    fontSize: 26,
-    fontWeight: '900', 
-    color: '#a855f7', 
-    marginBottom: 5,
+    fontSize: 28,
+    fontWeight: 'bold',
+    color: '#fff',
+    marginBottom: 10,
     textTransform: 'uppercase',
   },
+
   numero: {
-    fontSize: 110, 
-    fontWeight: '500', 
+    fontSize: 110,
+    fontWeight: 'bold',
     color: '#fff',
-    lineHeight: 110, 
     marginBottom: 30,
-    textShadowColor: 'rgba(168, 85, 247, 0.9)',
-    textShadowRadius: 15,
+    textShadowColor: 'rgba(255,255,255,0.8)',
+    textShadowRadius: 10,
   },
+
   botoesContainer: {
     flexDirection: 'row',
     justifyContent: 'space-between',
     width: '100%',
     gap: 10,
   },
+
   botao: {
+    flex: 1,
     height: 65,
     borderRadius: 18,
-    alignItems: 'center',
     justifyContent: 'center',
+    alignItems: 'center',
     borderWidth: 2,
   },
- 
+
   botaoIncrementar: {
-    flex: 1,
-    backgroundColor: 'rgba(168, 85, 247, 0.15)',
-    borderColor: '#a855f7', 
+    backgroundColor: '#f792c5',
+    borderColor: '#fff',
   },
+
   botaoDecrementar: {
-    flex: 1,
-    backgroundColor: 'rgba(255, 255, 255, 0.05)',
-    borderColor: 'rgba(255, 255, 255, 0.2)',
+    backgroundColor: '#f792c5',
+    borderColor: '#fff',
   },
+
   botaoResetar: {
-    flex: 1,
-    backgroundColor: 'rgba(255, 255, 255, 0.05)',
-    borderColor: 'rgba(255, 255, 255, 0.2)',
+    backgroundColor: '#f792c5',
+    borderColor: '#fff',
   },
+
   textoBotao: {
     color: '#fff',
-    fontSize: 17, 
-    fontWeight: '400', 
+    fontSize: 18,
+    fontWeight: 'bold',
   },
 });
